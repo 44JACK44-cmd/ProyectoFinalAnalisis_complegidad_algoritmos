@@ -1,0 +1,261 @@
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes highlight {
+    0% {
+        background-color: rgba(59, 130, 246, 0.3);
+        box-shadow: 0 0 0 rgba(59, 130, 246, 0.7);
+    }
+    50% {
+        background-color: rgba(59, 130, 246, 0.6);
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.9);
+    }
+    100% {
+        background-color: rgba(59, 130, 246, 0.3);
+        box-shadow: 0 0 0 rgba(59, 130, 246, 0.7);
+    }
+}
+
+/* Clases de animación */
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.slide-in {
+    animation: slideIn 0.5s ease forwards;
+}
+
+.pulse {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.bounce {
+    animation: bounce 0.5s ease infinite;
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+.highlight {
+    animation: highlight 1.5s ease-out;
+}
+
+/* Efecto de carga */
+.loading {
+    background: linear-gradient(90deg, 
+        rgba(30, 41, 59, 0.9) 25%, 
+        rgba(59, 130, 246, 0.3) 50%, 
+        rgba(30, 41, 59, 0.9) 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite linear;
+}
+
+/* Transiciones suaves */
+.char-box {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.result-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.test-case-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover effects */
+.btn-primary:hover, .btn-secondary:hover, .btn-success:hover {
+    animation: pulse 0.5s ease;
+}
+
+.result-card:hover .result-icon {
+    animation: bounce 0.5s ease;
+}
+
+/* Active states */
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 4px;
+    background: var(--primary);
+    border-radius: 2px;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Progress bar animation */
+.progress-bar {
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.2) 50%, 
+        transparent 100%);
+    animation: shimmer 1.5s infinite;
+}
+
+/* Character animation for visualization */
+.char-box.match {
+    animation: highlight 1s ease;
+}
+
+.char-box.comparing {
+    animation: pulse 0.5s infinite;
+}
+
+/* Success/Error animations */
+.success-animation {
+    animation: successPulse 0.5s ease;
+}
+
+@keyframes successPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
+    }
+}
+
+.error-animation {
+    animation: errorShake 0.5s ease;
+}
+
+@keyframes errorShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+/* Chart animations */
+.chart-container canvas {
+    opacity: 0;
+    animation: fadeIn 1s ease 0.3s forwards;
+}
+
+/* Report generation animation */
+.report-generating {
+    position: relative;
+    overflow: hidden;
+}
+
+.report-generating::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--primary), 
+        transparent);
+    animation: shimmer 2s infinite;
+}
+
+/* Tooltip animations */
+.tooltip {
+    opacity: 0;
+    animation: fadeIn 0.3s ease forwards;
+    animation-delay: 0.1s;
+}
+
+/* Loading spinner */
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(59, 130, 246, 0.2);
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Step-by-step visualization */
+.step-active {
+    position: relative;
+}
+
+.step-active::before {
+    content: '▶';
+    position: absolute;
+    left: -25px;
+    color: var(--primary);
+    animation: pulse 1s infinite;
+}
